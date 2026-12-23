@@ -156,10 +156,10 @@ class VictronVrmLocalCard extends HTMLElement {
     this._setText('v-inv-state', this._mapInverterState(this._val(c.inverter_state, 0, '3')));
     this._setText('v-pv-state', pvW > 5 ? 'Bulk' : 'Off');
 
-    this._setFlow('fl-shore', shoreW > 15 ? 'flow-right' : '');
-    this._setFlow('fl-loads', loadsW > 15 ? 'flow-right' : '');
-    this._setFlow('fl-bat', batW > 15 ? 'flow-left' : (batW < -15 ? 'flow-right' : ''));
-    this._setFlow('fl-pv', pvW > 10 ? 'flow-left' : '');
+    this._setFlow('dot-shore', shoreW > 15 ? 'pulse-dot' : '');
+    this._setFlow('dot-loads', loadsW > 15 ? 'pulse-dot' : '');
+    this._setFlow('dot-bat', Math.abs(batW) > 15 ? 'pulse-dot' : '');
+    this._setFlow('dot-pv', pvW > 10 ? 'pulse-dot' : '');
   }
 
   getCardSize() { return 5; }
