@@ -25,6 +25,7 @@ export const CARD_STYLES = `
     gap: 14px;
     min-height: 0;
     height: 100%;
+    z-index: 2;
   }
   .box {
     background: #33373d;
@@ -95,26 +96,26 @@ export const CARD_STYLES = `
   }
   .bat-row b { color: #ffffff; font-weight: 600; }
 
-  /* Централен MultiPlus - свален леко надолу */
+  /* Централен MultiPlus */
   .center-col {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding-top: 26px;
+    padding-top: 22px;
     position: relative;
     height: 100%;
+    z-index: 2;
   }
   .multiplus {
     background: #2980d3;
     border-radius: 5px;
     width: 100%;
-    height: 135px;
+    height: 132px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
-    z-index: 2;
     box-shadow: 0 2px 6px rgba(0,0,0,0.35);
   }
   .mp-top {
@@ -140,50 +141,132 @@ export const CARD_STYLES = `
     font-weight: 600;
   }
 
-  /* PV Charger + MPPT закачен горе вляво */
+  /* PV Charger + MPPT модул ОТДОЛУ вляво */
   .pv-group {
     position: relative;
     display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
+    align-items: stretch;
     min-height: 0;
+    height: 100%;
   }
   .box.pv {
-    height: 76%;
-    margin-left: 24px;
+    flex: 1;
+    margin-left: 42px;
   }
   .mppt-box {
     position: absolute;
     left: 0;
-    top: 0;
-    width: 78px;
+    bottom: 0;
+    width: 74px;
     background: #2980d3;
     border-radius: 5px;
     overflow: hidden;
     z-index: 3;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
-  }
-  .mppt-top {
-    background: #23272c;
-    color: #5ea3f2;
-    font-size: 10px;
-    font-weight: 600;
-    text-align: center;
-    padding: 3px 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
   }
   .mppt-bot {
-    padding: 5px 4px;
+    padding: 6px 4px;
     display: flex;
     justify-content: center;
     align-items: center;
   }
+  .mppt-top {
+    background: #23272c;
+    color: #5ea3f2;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    padding: 4px 4px;
+  }
 
-  /* Движещи се светещи точки */
-  .flow-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-  @keyframes moveRight { to { stroke-dashoffset: -36; } }
-  @keyframes moveLeft { to { stroke-dashoffset: 36; } }
-  .flow-right { stroke-dasharray: 2 34; stroke-linecap: round; animation: moveRight 1.4s linear infinite; }
-  .flow-left { stroke-dasharray: 2 34; stroke-linecap: round; animation: moveLeft 1.4s linear infinite; }
+  /* Проводници и светещи движещи се точки (100% хардуерно ускорени) */
+  .wires-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .wire {
+    position: absolute;
+    background: #4e545e;
+  }
+  .h-wire { height: 2px; }
+  .v-wire { width: 2px; }
+
+  /* Точни позиции на линиите да допират плътно кутиите */
+  .wire-shore {
+    top: 86px;
+    left: calc((100% - 226px) / 2);
+    width: 60px;
+  }
+  .wire-loads {
+    top: 86px;
+    right: calc((100% - 226px) / 2);
+    width: 60px;
+  }
+  .wire-dc-vert {
+    left: 50%;
+    top: 152px;
+    height: calc(72% - 152px);
+    transform: translateX(-50%);
+  }
+  .wire-bat {
+    top: 72%;
+    left: calc((100% - 226px) / 2);
+    width: calc(50% - (100% - 226px) / 2);
+  }
+  .wire-pv {
+    top: 72%;
+    left: 50%;
+    width: calc(50% - (100% - 226px) / 2);
+  }
+
+  /* Светещи точки */
+  .dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    top: -3px;
+    left: 0;
+    display: none;
+  }
+  .red-dot { background: #ff5252; box-shadow: 0 0 8px 2px #ff5252; }
+  .green-dot { background: #5cb85c; box-shadow: 0 0 8px 2px #5cb85c; }
+  .blue-dot, .blue-dot-v { background: #448aff; box-shadow: 0 0 8px 2px #448aff; }
+  .yellow-dot { background: #ffca28; box-shadow: 0 0 8px 2px #ffca28; }
+
+  .blue-dot-v { left: -3px; top: 0; }
+
+  @keyframes slideRight {
+    0% { left: 0%; opacity: 0.2; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { left: calc(100% - 8px); opacity: 0.2; }
+  }
+  @keyframes slideLeft {
+    0% { left: calc(100% - 8px); opacity: 0.2; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { left: 0%; opacity: 0.2; }
+  }
+  @keyframes slideDown {
+    0% { top: 0%; opacity: 0.2; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { top: calc(100% - 8px); opacity: 0.2; }
+  }
+  @keyframes slideUp {
+    0% { top: calc(100% - 8px); opacity: 0.2; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { top: 0%; opacity: 0.2; }
+  }
+
+  .flow-right { display: block !important; animation: slideRight 1.3s linear infinite; }
+  .flow-left { display: block !important; animation: slideLeft 1.3s linear infinite; }
+  .flow-down { display: block !important; animation: slideDown 1.3s linear infinite; }
+  .flow-up { display: block !important; animation: slideUp 1.3s linear infinite; }
 
   /* Хоризонтален телефон */
   @media (orientation: landscape) and (max-height: 550px) {
@@ -197,11 +280,16 @@ export const CARD_STYLES = `
     .ftr { font-size: 10px; padding-top: 2px; }
     .bat-rows { font-size: 10px; gap: 1px; }
     .bat-row { padding-top: 1px; }
-    .center-col { padding-top: 18px; }
-    .multiplus { height: 102px; }
+    .center-col { padding-top: 14px; }
+    .multiplus { height: 98px; }
     .mp-bottom { padding: 3px 2px; }
     .mp-state { font-size: 10px; }
-    .mppt-box { width: 64px; }
-    .box.pv { margin-left: 18px; height: 78%; }
+    .mppt-box { width: 62px; }
+    .box.pv { margin-left: 34px; }
+    .wire-shore { top: 62px; left: calc((100% - 184px) / 2); width: 48px; }
+    .wire-loads { top: 62px; right: calc((100% - 184px) / 2); width: 48px; }
+    .wire-dc-vert { top: 110px; height: calc(70% - 110px); }
+    .wire-bat { top: 70%; left: calc((100% - 184px) / 2); width: calc(50% - (100% - 184px) / 2); }
+    .wire-pv { top: 70%; left: 50%; width: calc(50% - (100% - 184px) / 2); }
   }
 `;
