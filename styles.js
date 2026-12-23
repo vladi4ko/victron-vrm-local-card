@@ -8,7 +8,7 @@ export const CARD_STYLES = `
     box-sizing: border-box;
     width: 100%;
     --center-w: 106px;
-    --col-gap: 48px;
+    --col-gap: 76px;
   }
   .grid {
     display: grid;
@@ -47,7 +47,8 @@ export const CARD_STYLES = `
   .box.pv {
     border-bottom: 3px solid #f0ad4e;
     z-index: 3;
-    margin-left: 22px;
+    margin-left: 0;
+    margin-right: 18px;
     margin-top: 24px;
   }
 
@@ -103,13 +104,13 @@ export const CARD_STYLES = `
   }
   .bat-row b { color: #ffffff; font-weight: 600; }
 
-  /* Централен MultiPlus */
+  /* Централен MultiPlus - свален надолу в очертаната зона */
   .center-col {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding-top: 20px;
+    padding-top: 78px;
     position: relative;
     height: 100%;
     z-index: 2;
@@ -118,7 +119,7 @@ export const CARD_STYLES = `
     background: #2980d3;
     border-radius: 5px;
     width: 100%;
-    height: 130px;
+    height: 126px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -148,7 +149,7 @@ export const CARD_STYLES = `
     font-weight: 600;
   }
 
-  /* MPPT модул горе вляво и ПОД кутията PV Charger */
+  /* MPPT модул ГОРЕ ВДЯСНО и ПОД кутията PV Charger */
   .pv-group {
     position: relative;
     display: flex;
@@ -158,7 +159,8 @@ export const CARD_STYLES = `
   }
   .mppt-box {
     position: absolute;
-    left: 0;
+    right: 0;
+    left: auto;
     top: 0;
     width: 72px;
     height: 82px;
@@ -195,19 +197,19 @@ export const CARD_STYLES = `
   .v-wire { width: 2px; }
 
   .wire-shore {
-    top: 84px;
+    top: 138px;
     left: calc(50% - var(--center-w) / 2 - var(--col-gap));
     width: var(--col-gap);
   }
   .wire-loads {
-    top: 84px;
+    top: 138px;
     left: calc(50% + var(--center-w) / 2);
     width: var(--col-gap);
   }
   .wire-dc-vert {
     left: 50%;
-    top: 148px;
-    height: calc(74% - 148px);
+    top: 204px;
+    height: calc(74% - 204px);
     transform: translateX(-50%);
   }
   .wire-bat {
@@ -218,7 +220,7 @@ export const CARD_STYLES = `
   .wire-pv {
     top: 74%;
     left: 50%;
-    width: calc(var(--center-w) / 2 + var(--col-gap) + 22px);
+    width: calc(var(--center-w) / 2 + var(--col-gap));
   }
 
   /* Контейнери за поредни точки */
@@ -285,7 +287,7 @@ export const CARD_STYLES = `
 
   /* Хоризонтален телефон (landscape) */
   @media (orientation: landscape) and (max-height: 550px) {
-    :host { padding: 4px 10px; --center-w: 90px; --col-gap: 40px; }
+    :host { padding: 4px 10px; --center-w: 88px; --col-gap: 64px; }
     .grid { height: calc(100dvh - 64px); }
     .col { gap: 8px; }
     .box { padding: 5px 10px; }
@@ -295,21 +297,20 @@ export const CARD_STYLES = `
     .ftr { font-size: 10px; padding-top: 2px; }
     .bat-rows { font-size: 10px; gap: 1px; }
     .bat-row { padding-top: 1px; }
-    .center-col { padding-top: 14px; }
-    .multiplus { height: 96px; }
+    .center-col { padding-top: 56px; }
+    .multiplus { height: 92px; }
     .mp-bottom { padding: 3px 2px; }
     .mp-state { font-size: 10px; }
     .mppt-box { width: 62px; height: 68px; }
-    .box.pv { margin-left: 18px; margin-top: 20px; }
-    .wire-shore, .wire-loads { top: 60px; }
-    .wire-dc-vert { top: 108px; height: calc(72% - 108px); }
-    .wire-bat { top: 72%; }
-    .wire-pv { top: 72%; width: calc(var(--center-w) / 2 + var(--col-gap) + 18px); }
+    .box.pv { margin-left: 0; margin-right: 14px; margin-top: 20px; }
+    .wire-shore, .wire-loads { top: 100px; }
+    .wire-dc-vert { top: 148px; height: calc(74% - 148px); }
+    .wire-bat, .wire-pv { top: 74%; }
   }
 
   /* Вертикален телефон (portrait) */
   @media (max-width: 600px) and (orientation: portrait) {
-    :host { padding: 6px; --center-w: 72px; --col-gap: 18px; }
+    :host { padding: 6px; --center-w: 72px; --col-gap: 24px; }
     .grid { height: 420px; }
     .col { gap: 8px; }
     .box { padding: 6px 8px; }
@@ -317,12 +318,12 @@ export const CARD_STYLES = `
     .big-val { font-size: 18px; }
     .spark-wrap { max-height: 22px; }
     .ftr, .bat-rows { font-size: 10px; }
-    .multiplus { height: 96px; }
+    .center-col { padding-top: 48px; }
+    .multiplus { height: 92px; }
     .mppt-box { width: 54px; height: 62px; }
-    .box.pv { margin-left: 14px; margin-top: 18px; }
-    .wire-shore, .wire-loads { top: 64px; }
-    .wire-dc-vert { top: 112px; height: calc(72% - 112px); }
-    .wire-bat { top: 72%; }
-    .wire-pv { top: 72%; width: calc(var(--center-w) / 2 + var(--col-gap) + 14px); }
+    .box.pv { margin-left: 0; margin-right: 12px; margin-top: 18px; }
+    .wire-shore, .wire-loads { top: 92px; }
+    .wire-dc-vert { top: 140px; height: calc(74% - 140px); }
+    .wire-bat, .wire-pv { top: 74%; }
   }
 `;
