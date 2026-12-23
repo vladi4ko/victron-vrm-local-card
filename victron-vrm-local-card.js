@@ -1,6 +1,6 @@
-import { DEFAULT_SENSORS } from './sensors.js';
-import { CARD_TEMPLATE } from './template.js';
-import { CARD_STYLES } from './styles.js';
+import { DEFAULT_SENSORS } from './sensors.js?v=3';
+import { CARD_TEMPLATE } from './template.js?v=3';
+import { CARD_STYLES } from './styles.js?v=3';
 
 class VictronVrmLocalCard extends HTMLElement {
   constructor() {
@@ -141,7 +141,7 @@ class VictronVrmLocalCard extends HTMLElement {
     this._setText('v-loads-w2', `${Math.round(loadsW)} W`);
     this._setText('v-loads-hz', `${this._val(c.loads_frequency, 1)} Hz`);
 
-    this._setText('v-bat-title', batW > 10 ? '🔋 Charging' : (batW < -10 ? '🔋 Discharging' : '🔋 Idle'));
+    this._setText('v-bat-title', batW > 10 ? 'Charging' : (batW < -10 ? 'Discharging' : 'Idle'));
     this._setText('v-bat-w', `${Math.abs(Math.round(batW))} W`);
     this._setText('v-bat-soc', `${this._val(c.battery_soc, 1)} %`);
     this._setText('v-bat-v', `${this._val(c.battery_voltage, 2)} V`);
@@ -156,10 +156,11 @@ class VictronVrmLocalCard extends HTMLElement {
     this._setText('v-inv-state', this._mapInverterState(this._val(c.inverter_state, 0, '3')));
     this._setText('v-pv-state', pvW > 5 ? 'Bulk' : 'Off');
 
-    this._setFlow('dot-shore', shoreW > 15 ? 'pulse-dot' : '');
-    this._setFlow('dot-loads', loadsW > 15 ? 'pulse-dot' : '');
-    this._setFlow('dot-bat', Math.abs(batW) > 15 ? 'pulse-dot' : '');
-    this._setFlow('dot-pv', pvW > 10 ? 'pulse-dot' : '');
+    this._setFlow('fl-shore', shoreW > 15 ? 'flow-right' : '');
+    this._setFlow('fl-loads', loadsW > 15 ? 'flow-right' : '');
+    this._setFlow('fl-dc-vert', Math.abs(batW) > 15 ? (batW > 0 ? 'flow-right' : 'flow-left') : '');
+    this._setFlow('fl-bat', batW > 15 ? 'flow-left' : (batW < -15 ? 'flow-right' : ''));
+    this._setFlow('fl-pv', pvW > 10 ? 'flow-left' : '');
   }
 
   getCardSize() { return 5; }
