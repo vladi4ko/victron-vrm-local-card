@@ -1,30 +1,50 @@
 export const CARD_TEMPLATE = `
   <div class="grid">
-    <!-- Проводници и хардуерно анимирани точки -->
+    <!-- Проводници и движещи се светещи точки -->
     <div class="wires-layer">
       <!-- Shore -> MultiPlus -->
       <div class="wire h-wire wire-shore">
-        <span class="dot red-dot" id="fl-shore"></span>
+        <div class="dots-track" id="fl-shore">
+          <span class="dot red-dot"></span>
+          <span class="dot red-dot"></span>
+          <span class="dot red-dot"></span>
+        </div>
       </div>
 
       <!-- MultiPlus -> AC Loads -->
       <div class="wire h-wire wire-loads">
-        <span class="dot green-dot" id="fl-loads"></span>
+        <div class="dots-track" id="fl-loads">
+          <span class="dot green-dot"></span>
+          <span class="dot green-dot"></span>
+          <span class="dot green-dot"></span>
+        </div>
       </div>
 
       <!-- MultiPlus -> DC шина (вертикална) -->
       <div class="wire v-wire wire-dc-vert">
-        <span class="dot blue-dot-v" id="fl-dc-vert"></span>
+        <div class="dots-track-v" id="fl-dc-vert">
+          <span class="dot blue-dot-v"></span>
+          <span class="dot blue-dot-v"></span>
+          <span class="dot blue-dot-v"></span>
+        </div>
       </div>
 
       <!-- Battery <-> DC шина -->
       <div class="wire h-wire wire-bat">
-        <span class="dot blue-dot" id="fl-bat"></span>
+        <div class="dots-track" id="fl-bat">
+          <span class="dot blue-dot"></span>
+          <span class="dot blue-dot"></span>
+          <span class="dot blue-dot"></span>
+        </div>
       </div>
 
       <!-- DC шина <-> PV Charger -->
       <div class="wire h-wire wire-pv">
-        <span class="dot yellow-dot" id="fl-pv"></span>
+        <div class="dots-track" id="fl-pv">
+          <span class="dot yellow-dot"></span>
+          <span class="dot yellow-dot"></span>
+          <span class="dot yellow-dot"></span>
+        </div>
       </div>
     </div>
 
@@ -99,9 +119,10 @@ export const CARD_TEMPLATE = `
         </div>
       </div>
 
-      <!-- PV Charger със синия MPPT модул ОТДОЛУ вляво (както го начерта) -->
+      <!-- PV Charger със синия MPPT модул ГОРЕ вляво и ПОД кутията -->
       <div class="pv-group">
         <div class="mppt-box">
+          <div class="mppt-top" id="v-pv-state">Off</div>
           <div class="mppt-bot">
             <svg width="42" height="20" viewBox="0 0 120 60" fill="none">
               <ellipse cx="42" cy="30" rx="18" ry="22" stroke="#ffffff" stroke-width="5" opacity="0.5"/>
@@ -110,7 +131,6 @@ export const CARD_TEMPLATE = `
               <ellipse cx="78" cy="30" rx="18" ry="22" stroke="#ffffff" stroke-width="5" opacity="0.5"/>
             </svg>
           </div>
-          <div class="mppt-top" id="v-pv-state">Off</div>
         </div>
 
         <div class="box pv">
