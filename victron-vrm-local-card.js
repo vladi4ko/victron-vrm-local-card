@@ -158,7 +158,7 @@ class VictronVrmLocalCard extends HTMLElement {
 
     this._setFlow('fl-shore', shoreW > 15 ? 'flow-right' : '');
     this._setFlow('fl-loads', loadsW > 15 ? 'flow-right' : '');
-    this._setFlow('fl-dc-vert', Math.abs(batW) > 15 ? (batW > 0 ? 'flow-right' : 'flow-left') : '');
+    this._setFlow('fl-dc-vert', Math.abs(batW) > 15 ? (batW > 0 ? 'flow-down' : 'flow-up') : '');
     this._setFlow('fl-bat', batW > 15 ? 'flow-left' : (batW < -15 ? 'flow-right' : ''));
     this._setFlow('fl-pv', pvW > 10 ? 'flow-left' : '');
   }
