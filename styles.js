@@ -11,17 +11,17 @@ export const CARD_STYLES = `
   .grid {
     display: grid;
     grid-template-columns: 1fr 125px 1fr;
-    gap: 10px;
+    gap: 8px;
     align-items: stretch;
     position: relative;
     width: 100%;
-    height: calc(100vh - 64px);
+    height: calc(100vh - 88px);
     max-height: 820px;
   }
   .col {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     justify-content: space-between;
     min-height: 0;
   }
@@ -29,39 +29,43 @@ export const CARD_STYLES = `
     background: #282c33;
     border: 1px solid #363b44;
     border-radius: 6px;
-    padding: 10px 14px;
+    padding: 8px 12px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     position: relative;
-    flex: 1;
     min-height: 0;
     overflow: hidden;
   }
+  /* Еднаква височина на горните две кутии (Shore и AC Loads) */
+  .box.shore, .box.loads { flex: 1; }
+  /* Еднаква височина на долните две кутии (Battery и PV Charger) */
+  .box.battery, .box.pv { flex: 1.35; }
+
   .box.shore { border-bottom: 4px solid #d9534f; }
   .box.loads { border-bottom: 4px solid #5cb85c; }
-  .box.battery { border-bottom: 4px solid #3b82f6; flex: 1.45; }
+  .box.battery { border-bottom: 4px solid #3b82f6; }
   .box.pv { border-bottom: 4px solid #f0ad4e; }
 
   .hdr {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 14px;
+    font-size: 13px;
     color: #b0b5bd;
     font-weight: 500;
   }
   .big-val {
-    font-size: 34px;
+    font-size: 30px;
     font-weight: 600;
     color: #ffffff;
-    margin: 2px 0;
+    margin: 1px 0;
     line-height: 1.05;
   }
   .spark-wrap {
     flex: 1;
-    min-height: 16px;
-    max-height: 46px;
+    min-height: 12px;
+    max-height: 40px;
     width: 100%;
     margin: 2px 0;
   }
@@ -69,7 +73,7 @@ export const CARD_STYLES = `
   .ftr {
     display: flex;
     justify-content: space-between;
-    font-size: 13px;
+    font-size: 12px;
     color: #9aa1ab;
     border-top: 1px solid #353a42;
     padding-top: 4px;
@@ -79,15 +83,15 @@ export const CARD_STYLES = `
   .bat-rows {
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    margin-top: 3px;
-    font-size: 13px;
+    gap: 2px;
+    margin-top: 2px;
+    font-size: 12px;
   }
   .bat-row {
     display: flex;
     justify-content: space-between;
     border-top: 1px solid #353a42;
-    padding-top: 3px;
+    padding-top: 2px;
     color: #9aa1ab;
   }
   .bat-row b { color: #ffffff; font-weight: 600; }
@@ -103,17 +107,17 @@ export const CARD_STYLES = `
     background: #1d75bd;
     border-radius: 6px;
     width: 100%;
-    height: 42%;
-    min-height: 95px;
+    height: 41%;
+    min-height: 85px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 6px;
+    padding: 8px 6px;
     box-sizing: border-box;
     z-index: 2;
   }
-  .mp-logo { color: #fff; font-weight: 800; font-size: 18px; letter-spacing: 0.5px; }
+  .mp-logo { color: #fff; font-weight: 800; font-size: 17px; letter-spacing: 0.5px; }
   .mp-bar { width: 88%; height: 3px; background: #f0ad4e; border-radius: 2px; }
   .mp-state {
     background: rgba(0,0,0,0.3);
@@ -147,23 +151,25 @@ export const CARD_STYLES = `
   .flow-right { stroke-dasharray: 4 12; stroke-linecap: round; animation: moveRight 1.2s linear infinite; }
   .flow-left { stroke-dasharray: 4 12; stroke-linecap: round; animation: moveLeft 1.2s linear infinite; }
 
-  @media (max-height: 500px) {
+  /* Хоризонтален телефон */
+  @media (max-height: 600px) and (orientation: landscape) {
     :host { padding: 0 4px; }
-    .grid { height: calc(100vh - 82px); gap: 5px; grid-template-columns: 1fr 105px 1fr; }
-    .col { gap: 5px; }
-    .box { padding: 4px 10px; border-bottom-width: 3px !important; }
-    .hdr { font-size: 11px; }
-    .big-val { font-size: 21px; margin: 0; }
-    .spark-wrap { min-height: 8px; max-height: 16px; margin: 1px 0; }
+    .grid { height: calc(100vh - 86px); gap: 6px; grid-template-columns: 1fr 110px 1fr; }
+    .col { gap: 6px; }
+    .box { padding: 5px 10px; border-bottom-width: 3px !important; }
+    .hdr { font-size: 12px; }
+    .big-val { font-size: 23px; margin: 0; }
+    .spark-wrap { min-height: 8px; max-height: 18px; margin: 1px 0; }
     .ftr { font-size: 11px; padding-top: 2px; margin-top: 1px; }
     .bat-rows { font-size: 11px; gap: 1px; margin-top: 1px; }
     .bat-row { padding-top: 1px; }
-    .multiplus { padding: 5px 4px; min-height: 68px; }
-    .mp-logo { font-size: 14px; }
-    .mppt-badge { padding: 3px; }
+    .multiplus { padding: 6px 4px; min-height: 75px; }
+    .mp-logo { font-size: 15px; }
+    .mppt-badge { padding: 4px; }
   }
 
-  @media (max-width: 600px) and (min-height: 501px) {
+  /* Вертикален телефон */
+  @media (max-width: 600px) and (orientation: portrait) {
     .grid { grid-template-columns: 1fr 76px 1fr; gap: 5px; height: auto; }
     .col { gap: 5px; }
     .box { padding: 6px 8px; border-radius: 4px; }
