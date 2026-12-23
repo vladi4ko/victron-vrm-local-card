@@ -10,20 +10,22 @@ export const CARD_STYLES = `
   }
   .grid {
     display: grid;
-    grid-template-columns: 1fr 125px 1fr;
+    grid-template-columns: 1fr 115px 1fr;
+    grid-template-rows: 1fr;
     gap: 8px;
     align-items: stretch;
     position: relative;
     width: 100%;
-    height: calc(100vh - 88px);
+    height: calc(100dvh - 64px);
     max-height: 820px;
+    overflow: hidden;
   }
   .col {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-rows: 1fr 1.35fr;
     gap: 8px;
-    justify-content: space-between;
     min-height: 0;
+    height: 100%;
   }
   .box {
     background: #282c33;
@@ -37,11 +39,6 @@ export const CARD_STYLES = `
     min-height: 0;
     overflow: hidden;
   }
-  /* Еднаква височина на горните две кутии (Shore и AC Loads) */
-  .box.shore, .box.loads { flex: 1; }
-  /* Еднаква височина на долните две кутии (Battery и PV Charger) */
-  .box.battery, .box.pv { flex: 1.35; }
-
   .box.shore { border-bottom: 4px solid #d9534f; }
   .box.loads { border-bottom: 4px solid #5cb85c; }
   .box.battery { border-bottom: 4px solid #3b82f6; }
@@ -59,13 +56,13 @@ export const CARD_STYLES = `
     font-size: 30px;
     font-weight: 600;
     color: #ffffff;
-    margin: 1px 0;
+    margin: 0;
     line-height: 1.05;
   }
   .spark-wrap {
     flex: 1;
-    min-height: 12px;
-    max-height: 40px;
+    min-height: 8px;
+    max-height: 38px;
     width: 100%;
     margin: 2px 0;
   }
@@ -76,15 +73,13 @@ export const CARD_STYLES = `
     font-size: 12px;
     color: #9aa1ab;
     border-top: 1px solid #353a42;
-    padding-top: 4px;
-    margin-top: 2px;
+    padding-top: 3px;
   }
   .ftr b { color: #e6e8eb; font-weight: 600; }
   .bat-rows {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    margin-top: 2px;
     font-size: 12px;
   }
   .bat-row {
@@ -102,13 +97,13 @@ export const CARD_STYLES = `
     align-items: center;
     justify-content: space-between;
     position: relative;
+    height: 100%;
   }
   .multiplus {
     background: #1d75bd;
     border-radius: 6px;
     width: 100%;
     height: 41%;
-    min-height: 85px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -151,19 +146,19 @@ export const CARD_STYLES = `
   .flow-right { stroke-dasharray: 4 12; stroke-linecap: round; animation: moveRight 1.2s linear infinite; }
   .flow-left { stroke-dasharray: 4 12; stroke-linecap: round; animation: moveLeft 1.2s linear infinite; }
 
-  /* Хоризонтален телефон */
-  @media (max-height: 600px) and (orientation: landscape) {
+  /* Хоризонтален iPhone (landscape) */
+  @media (orientation: landscape) and (max-height: 550px) {
     :host { padding: 0 4px; }
-    .grid { height: calc(100vh - 115px); gap: 5px; grid-template-columns: 1fr 105px 1fr; }
-    .col { gap: 5px; }
+    .grid { height: calc(100dvh - 60px); gap: 5px; grid-template-columns: 1fr 100px 1fr; }
+    .col { gap: 5px; grid-template-rows: 1fr 1.38fr; }
     .box { padding: 4px 10px; border-bottom-width: 3px !important; }
     .hdr { font-size: 11px; }
-    .big-val { font-size: 21px; margin: 0; }
-    .spark-wrap { min-height: 6px; max-height: 16px; margin: 1px 0; }
-    .ftr { font-size: 11px; padding-top: 2px; margin-top: 1px; }
-    .bat-rows { font-size: 11px; gap: 1px; margin-top: 1px; }
+    .big-val { font-size: 21px; }
+    .spark-wrap { min-height: 6px; max-height: 15px; margin: 1px 0; }
+    .ftr { font-size: 11px; padding-top: 2px; }
+    .bat-rows { font-size: 11px; gap: 1px; }
     .bat-row { padding-top: 1px; }
-    .multiplus { padding: 5px 4px; min-height: 60px; height: 42%; }
+    .multiplus { padding: 5px 4px; }
     .mp-logo { font-size: 14px; }
     .mppt-badge { padding: 3px; }
   }
@@ -171,7 +166,7 @@ export const CARD_STYLES = `
   /* Вертикален телефон */
   @media (max-width: 600px) and (orientation: portrait) {
     .grid { grid-template-columns: 1fr 76px 1fr; gap: 5px; height: auto; }
-    .col { gap: 5px; }
+    .col { display: flex; flex-direction: column; gap: 5px; }
     .box { padding: 6px 8px; border-radius: 4px; }
     .hdr { font-size: 12px; }
     .big-val { font-size: 20px; margin: 2px 0; }
