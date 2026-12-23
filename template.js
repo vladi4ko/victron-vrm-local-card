@@ -1,33 +1,32 @@
 export const CARD_TEMPLATE = `
   <div class="grid">
-    <svg class="flow-overlay" viewBox="0 0 1000 420" preserveAspectRatio="none">
-      <defs>
-        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="3.5" result="blur" />
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-      </defs>
-
+    <!-- Проводници и хардуерно анимирани точки -->
+    <div class="wires-layer">
       <!-- Shore -> MultiPlus -->
-      <line x1="335" y1="105" x2="442" y2="105" stroke="#464b53" stroke-width="1.5" />
-      <line id="fl-shore" x1="335" y1="105" x2="442" y2="105" stroke="#ff5252" stroke-width="5" filter="url(#glow)" />
+      <div class="wire h-wire wire-shore">
+        <span class="dot red-dot" id="fl-shore"></span>
+      </div>
 
       <!-- MultiPlus -> AC Loads -->
-      <line x1="558" y1="105" x2="665" y2="105" stroke="#464b53" stroke-width="1.5" />
-      <line id="fl-loads" x1="558" y1="105" x2="665" y2="105" stroke="#5cb85c" stroke-width="5" filter="url(#glow)" />
+      <div class="wire h-wire wire-loads">
+        <span class="dot green-dot" id="fl-loads"></span>
+      </div>
 
-      <!-- Вертикална DC шина -->
-      <line x1="500" y1="185" x2="500" y2="395" stroke="#464b53" stroke-width="1.5" />
-      <line id="fl-dc-vert" x1="500" y1="185" x2="500" y2="305" stroke="#448aff" stroke-width="5" filter="url(#glow)" />
+      <!-- MultiPlus -> DC шина (вертикална) -->
+      <div class="wire v-wire wire-dc-vert">
+        <span class="dot blue-dot-v" id="fl-dc-vert"></span>
+      </div>
 
       <!-- Battery <-> DC шина -->
-      <line x1="335" y1="305" x2="500" y2="305" stroke="#464b53" stroke-width="1.5" />
-      <line id="fl-bat" x1="335" y1="305" x2="500" y2="305" stroke="#448aff" stroke-width="5" filter="url(#glow)" />
+      <div class="wire h-wire wire-bat">
+        <span class="dot blue-dot" id="fl-bat"></span>
+      </div>
 
-      <!-- PV <-> DC шина -->
-      <line x1="500" y1="305" x2="665" y2="305" stroke="#464b53" stroke-width="1.5" />
-      <line id="fl-pv" x1="500" y1="305" x2="665" y2="305" stroke="#ffca28" stroke-width="5" filter="url(#glow)" />
-    </svg>
+      <!-- DC шина <-> PV Charger -->
+      <div class="wire h-wire wire-pv">
+        <span class="dot yellow-dot" id="fl-pv"></span>
+      </div>
+    </div>
 
     <!-- ЛЯВА КОЛОНА -->
     <div class="col">
@@ -65,7 +64,7 @@ export const CARD_TEMPLATE = `
       </div>
     </div>
 
-    <!-- ЦЕНТЪР (Само MultiPlus, свален леко надолу) -->
+    <!-- ЦЕНТЪР (MultiPlus) -->
     <div class="center-col">
       <div class="multiplus">
         <div class="mp-top">
@@ -100,10 +99,9 @@ export const CARD_TEMPLATE = `
         </div>
       </div>
 
-      <!-- PV Charger със синия MPPT модул закачен горе вляво -->
+      <!-- PV Charger със синия MPPT модул ОТДОЛУ вляво (както го начерта) -->
       <div class="pv-group">
         <div class="mppt-box">
-          <div class="mppt-top" id="v-pv-state">Off</div>
           <div class="mppt-bot">
             <svg width="42" height="20" viewBox="0 0 120 60" fill="none">
               <ellipse cx="42" cy="30" rx="18" ry="22" stroke="#ffffff" stroke-width="5" opacity="0.5"/>
@@ -112,6 +110,7 @@ export const CARD_TEMPLATE = `
               <ellipse cx="78" cy="30" rx="18" ry="22" stroke="#ffffff" stroke-width="5" opacity="0.5"/>
             </svg>
           </div>
+          <div class="mppt-top" id="v-pv-state">Off</div>
         </div>
 
         <div class="box pv">
