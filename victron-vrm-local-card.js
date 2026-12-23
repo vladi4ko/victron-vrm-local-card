@@ -1,6 +1,6 @@
-import { DEFAULT_SENSORS } from './sensors.js?v=8';
-import { CARD_TEMPLATE } from './template.js?v=8';
-import { CARD_STYLES } from './styles.js?v=8';
+import { DEFAULT_SENSORS } from './sensors.js?v=9';
+import { CARD_TEMPLATE } from './template.js?v=9';
+import { CARD_STYLES } from './styles.js?v=9';
 
 class VictronVrmLocalCard extends HTMLElement {
   constructor() {
