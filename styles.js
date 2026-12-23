@@ -3,16 +3,15 @@ export const CARD_STYLES = `
     display: block;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #e6e8eb;
-    background: #2b2e33;
+    background: #36393e;
     padding: 12px 16px;
     box-sizing: border-box;
     width: 100%;
   }
   .grid {
     display: grid;
-    grid-template-columns: 1fr 110px 1fr;
-    grid-template-rows: 1fr;
-    gap: 36px;
+    grid-template-columns: 1fr 115px 1fr;
+    gap: 54px;
     align-items: stretch;
     position: relative;
     width: 100%;
@@ -22,14 +21,14 @@ export const CARD_STYLES = `
   }
   .col {
     display: grid;
-    grid-template-rows: 1fr 1.32fr;
-    gap: 14px;
+    grid-template-rows: 1fr 1.25fr;
+    gap: 16px;
     min-height: 0;
     height: 100%;
   }
   .box {
-    background: #33373d;
-    border: 1px solid #444952;
+    background: #3d4147;
+    border: 1px solid #525760;
     border-radius: 5px;
     padding: 10px 14px;
     display: flex;
@@ -39,18 +38,14 @@ export const CARD_STYLES = `
     min-height: 0;
     overflow: hidden;
   }
-  .box.shore { border-bottom: 3px solid #d9534f; }
-  .box.loads { border-bottom: 3px solid #5cb85c; }
-  .box.battery { border-bottom: 3px solid #3b82f6; }
-  .box.pv { border-bottom: 3px solid #f0ad4e; }
 
   .hdr {
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 13px;
-    color: #c2c7d0;
-    font-weight: 500;
+    color: #c9cdd4;
+    font-weight: 400;
   }
   .hdr-icon {
     display: inline-flex;
@@ -59,15 +54,15 @@ export const CARD_STYLES = `
   }
   .big-val {
     font-size: 24px;
-    font-weight: 600;
+    font-weight: 500;
     color: #ffffff;
     margin: 2px 0;
     line-height: 1.1;
   }
   .spark-wrap {
     flex: 1;
-    min-height: 10px;
-    max-height: 36px;
+    min-height: 12px;
+    max-height: 42px;
     width: 100%;
     margin: 2px 0;
   }
@@ -76,11 +71,11 @@ export const CARD_STYLES = `
     display: flex;
     justify-content: space-between;
     font-size: 12px;
-    color: #b0b5bd;
-    border-top: 1px solid #424750;
+    color: #b8bdc7;
+    border-top: 1px solid #4e535c;
     padding-top: 5px;
   }
-  .ftr b { color: #ffffff; font-weight: 600; }
+  .ftr b { color: #ffffff; font-weight: 500; }
   .bat-rows {
     display: flex;
     flex-direction: column;
@@ -88,34 +83,33 @@ export const CARD_STYLES = `
     font-size: 12px;
   }
   .bat-row {
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid #424750;
+    border-top: 1px solid #4e535c;
     padding-top: 3px;
-    color: #b0b5bd;
+    color: #b8bdc7;
   }
-  .bat-row b { color: #ffffff; font-weight: 600; }
+  .bat-row b { color: #ffffff; font-weight: 500; }
 
-  /* Централна синя кутия като на снимката */
+  /* Централен MultiPlus */
   .center-col {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
+    padding-top: 14px;
     position: relative;
     height: 100%;
   }
   .multiplus {
-    background: #2980d3;
+    background: #2f85d8;
     border-radius: 5px;
     width: 100%;
-    height: 41%;
+    height: 138px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
     z-index: 2;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
   }
   .mp-top {
     flex: 1;
@@ -130,59 +124,77 @@ export const CARD_STYLES = `
     background: #f5a623;
   }
   .mp-bottom {
-    background: #23272c;
-    padding: 6px 4px;
+    background: #2c3138;
+    padding: 7px 4px;
     text-align: center;
   }
   .mp-state {
     color: #5ea3f2;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
   }
-  .mppt-badge {
-    background: #2980d3;
+
+  /* PV Charger + MPPT модул като на снимката */
+  .pv-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 0;
+  }
+  .box.pv {
+    height: 76%;
+    margin-left: 28px;
+  }
+  .mppt-box {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 82px;
+    background: #2f85d8;
     border-radius: 5px;
-    width: 100%;
-    padding: 6px 4px;
-    text-align: center;
-    z-index: 2;
+    overflow: hidden;
+    z-index: 3;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
   }
-  .mppt-state {
-    background: #23272c;
+  .mppt-top {
+    background: #2c3138;
     color: #5ea3f2;
     font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 3px;
-    display: inline-block;
-    margin-bottom: 2px;
+    text-align: center;
+    padding: 3px 4px;
   }
-  .mp-logo { color: #fff; font-weight: 700; font-size: 13px; }
+  .mppt-bot {
+    padding: 6px 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 
+  /* Движещи се светещи точки */
   .flow-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-  @keyframes pulseGlow {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(0.85); }
-  }
-  .pulse-dot {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: pulseGlow 1.6s ease-in-out infinite;
-  }
+  @keyframes moveRight { to { stroke-dashoffset: -36; } }
+  @keyframes moveLeft { to { stroke-dashoffset: 36; } }
+  .flow-right { stroke-dasharray: 2 34; stroke-linecap: round; animation: moveRight 1.4s linear infinite; }
+  .flow-left { stroke-dasharray: 2 34; stroke-linecap: round; animation: moveLeft 1.4s linear infinite; }
 
   /* Хоризонтален телефон */
   @media (orientation: landscape) and (max-height: 550px) {
     :host { padding: 4px 10px; }
-    .grid { height: calc(100dvh - 64px); gap: 22px; grid-template-columns: 1fr 94px 1fr; }
-    .col { gap: 6px; grid-template-rows: 1fr 1.35fr; }
-    .box { padding: 5px 10px; }
+    .grid { height: calc(100dvh - 64px); gap: 36px; grid-template-columns: 1fr 96px 1fr; }
+    .col { gap: 8px; grid-template-rows: 1fr 1.25fr; }
+    .box { padding: 6px 10px; }
     .hdr { font-size: 11px; }
     .big-val { font-size: 19px; }
-    .spark-wrap { min-height: 6px; max-height: 18px; margin: 1px 0; }
-    .ftr { font-size: 10px; padding-top: 2px; }
+    .spark-wrap { min-height: 8px; max-height: 22px; margin: 1px 0; }
+    .ftr { font-size: 10px; padding-top: 3px; }
     .bat-rows { font-size: 10px; gap: 1px; }
-    .bat-row { padding-top: 1px; }
-    .mp-bottom { padding: 3px 2px; }
+    .bat-row { padding-top: 2px; }
+    .center-col { padding-top: 6px; }
+    .multiplus { height: 105px; }
+    .mp-bottom { padding: 4px 2px; }
     .mp-state { font-size: 10px; }
-    .mppt-badge { padding: 3px; }
+    .mppt-box { width: 68px; }
+    .box.pv { margin-left: 20px; height: 78%; }
   }
 `;
