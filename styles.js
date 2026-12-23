@@ -148,19 +148,19 @@ export const CARD_STYLES = `
   .flow-left { stroke-dasharray: 4 12; stroke-linecap: round; animation: moveLeft 1.2s linear infinite; }
 
   @media (max-height: 500px) {
-    :host { padding: 2px 4px; }
-    .grid { height: calc(100vh - 56px); gap: 6px; grid-template-columns: 1fr 110px 1fr; }
-    .col { gap: 6px; }
-    .box { padding: 5px 10px; border-bottom-width: 3px !important; }
-    .hdr { font-size: 12px; }
-    .big-val { font-size: 24px; margin: 1px 0; }
-    .spark-wrap { min-height: 12px; max-height: 22px; margin: 1px 0; }
+    :host { padding: 0 4px; }
+    .grid { height: calc(100vh - 82px); gap: 5px; grid-template-columns: 1fr 105px 1fr; }
+    .col { gap: 5px; }
+    .box { padding: 4px 10px; border-bottom-width: 3px !important; }
+    .hdr { font-size: 11px; }
+    .big-val { font-size: 21px; margin: 0; }
+    .spark-wrap { min-height: 8px; max-height: 16px; margin: 1px 0; }
     .ftr { font-size: 11px; padding-top: 2px; margin-top: 1px; }
-    .bat-rows { font-size: 11px; gap: 1px; margin-top: 2px; }
-    .bat-row { padding-top: 2px; }
-    .multiplus { padding: 6px 4px; min-height: 80px; }
-    .mp-logo { font-size: 15px; }
-    .mppt-badge { padding: 4px; }
+    .bat-rows { font-size: 11px; gap: 1px; margin-top: 1px; }
+    .bat-row { padding-top: 1px; }
+    .multiplus { padding: 5px 4px; min-height: 68px; }
+    .mp-logo { font-size: 14px; }
+    .mppt-badge { padding: 3px; }
   }
 
   @media (max-width: 600px) and (min-height: 501px) {
