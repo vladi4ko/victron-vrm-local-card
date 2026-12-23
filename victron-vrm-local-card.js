@@ -1,6 +1,6 @@
-import { DEFAULT_SENSORS } from './sensors.js?v=5';
-import { CARD_TEMPLATE } from './template.js?v=5';
-import { CARD_STYLES } from './styles.js?v=5';
+import { DEFAULT_SENSORS } from './sensors.js?v=8';
+import { CARD_TEMPLATE } from './template.js?v=8';
+import { CARD_STYLES } from './styles.js?v=8';
 
 class VictronVrmLocalCard extends HTMLElement {
   constructor() {
@@ -108,8 +108,8 @@ class VictronVrmLocalCard extends HTMLElement {
   _setFlow(id, cls) {
     const el = this.shadowRoot.getElementById(id);
     if (!el) return;
-    el.setAttribute('class', cls);
-    el.style.display = cls ? 'inline' : 'none';
+    el.classList.remove('flow-right', 'flow-left', 'flow-down', 'flow-up');
+    if (cls) el.classList.add(cls);
   }
 
   _updateSparklines() {
