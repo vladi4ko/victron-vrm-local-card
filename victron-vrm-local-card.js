@@ -1,5 +1,6 @@
 import { DEFAULT_SENSORS } from './sensors.js';
 import { CARD_TEMPLATE } from './template.js';
+import { CARD_STYLES } from './styles.js';
 
 class VictronVrmLocalCard extends HTMLElement {
   constructor() {
@@ -96,8 +97,7 @@ class VictronVrmLocalCard extends HTMLElement {
   _renderSkeleton() {
     if (this._rendered) return;
     this._rendered = true;
-    const cssUrl = `${new URL('./victron-vrm-local-card.css', import.meta.url).href}?v=1`;
-    this.shadowRoot.innerHTML = `<link rel="stylesheet" href="${cssUrl}">${CARD_TEMPLATE}`;
+    this.shadowRoot.innerHTML = `<style>${CARD_STYLES}</style>${CARD_TEMPLATE}`;
   }
 
   _setText(id, text) {
